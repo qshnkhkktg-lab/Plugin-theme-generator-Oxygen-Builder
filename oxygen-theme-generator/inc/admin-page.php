@@ -144,13 +144,13 @@ function otg_render_admin_page() {
 						</div>
 						<div class="otg-form-group">
 							<label class="otg-label" for="author">Autore</label>
-							<input name="author" type="text" id="author" value="Your Name" class="otg-input">
+							<input name="author" type="text" id="author" value="Francesco Russo" class="otg-input">
 						</div>
 					</div>
 
 					<div class="otg-form-group">
 						<label class="otg-label" for="author_uri">URI Autore</label>
-						<input name="author_uri" type="url" id="author_uri" value="https://example.com" class="otg-input">
+						<input name="author_uri" type="url" id="author_uri" value="https://francescorusso.work" class="otg-input">
 					</div>
 
 					<div class="otg-form-group">
