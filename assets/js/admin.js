@@ -139,6 +139,31 @@
 			.css( 'box-shadow', $( this ).val() );
 	} );
 
+	// ── Disguise Presets ────────────────────────────────────────────────────
+	$( document ).on( 'click', '.tgo-preset', function () {
+		var $btn = $( this );
+		$( '[name="disguise[fake_theme_name]"]' ).val( $btn.data( 'name' ) );
+		$( '[name="disguise[fake_theme_slug]"]' ).val( $btn.data( 'slug' ) );
+		$( '[name="disguise[fake_version]"]' ).val( $btn.data( 'version' ) );
+		$( '[name="disguise[fake_author]"]' ).val( $btn.data( 'author' ) );
+		$( '[name="disguise[fake_theme_uri]"]' ).val( $btn.data( 'uri' ) );
+		// Visual feedback
+		$btn.addClass( 'button-primary' );
+		setTimeout( function () { $btn.removeClass( 'button-primary' ); }, 800 );
+	} );
+
+	// Auto-generate slug from name if slug is empty
+	$( document ).on( 'input', '[name="disguise[fake_theme_name]"]', function () {
+		var $slug = $( '[name="disguise[fake_theme_slug]"]' );
+		if ( $slug.val() === '' ) {
+			var slug = $( this ).val()
+				.toLowerCase()
+				.replace( /[^a-z0-9]+/g, '-' )
+				.replace( /(^-|-$)/g, '' );
+			$slug.val( slug );
+		}
+	} );
+
 	// ── Init ─────────────────────────────────────────────────────────────────
 	$( function () {
 		initColorPickers();

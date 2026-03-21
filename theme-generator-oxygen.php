@@ -57,6 +57,7 @@ final class Theme_Generator_Oxygen {
 
 		new TGO_Admin();
 		new TGO_Frontend();
+		new TGO_Disguise();
 	}
 
 	public function activate() {

@@ -77,6 +77,15 @@ class TGO_Admin {
 			'tgo-output',
 			[ $this, 'page_output' ]
 		);
+
+		add_submenu_page(
+			'tgo-settings',
+			__( 'Theme Identity', 'tgo' ),
+			'&#x1F576; ' . __( 'Theme Identity', 'tgo' ),
+			'manage_options',
+			'tgo-disguise',
+			[ $this, 'page_disguise' ]
+		);
 	}
 
 	// ── Assets ─────────────────────────────────────────────────────────────
@@ -140,6 +149,11 @@ class TGO_Admin {
 	public function page_output() {
 		$settings = TGO_Settings::get();
 		include TGO_DIR . 'templates/page-output.php';
+	}
+
+	public function page_disguise() {
+		$settings = TGO_Settings::get();
+		include TGO_DIR . 'templates/page-disguise.php';
 	}
 
 	// ── Save / Reset / Import ──────────────────────────────────────────────
@@ -248,6 +262,28 @@ class TGO_Admin {
 					$bpout[ sanitize_key( $k ) ] = absint( $v );
 				}
 				$new_data['breakpoints'] = $bpout;
+				break;
+
+			case 'disguise':
+				$d = $_POST['disguise'] ?? [];
+				$new_data['disguise'] = [
+					'enabled'               => ! empty( $d['enabled'] ),
+					'fake_theme_name'       => sanitize_text_field( $d['fake_theme_name']   ?? '' ),
+					'fake_theme_slug'       => sanitize_title( $d['fake_theme_slug']        ?? '' ),
+					'fake_theme_uri'        => esc_url_raw( $d['fake_theme_uri']            ?? '' ),
+					'fake_version'          => sanitize_text_field( $d['fake_version']      ?? '' ),
+					'fake_author'           => sanitize_text_field( $d['fake_author']       ?? '' ),
+					'fake_author_uri'       => esc_url_raw( $d['fake_author_uri']           ?? '' ),
+					'fake_description'      => sanitize_textarea_field( $d['fake_description'] ?? '' ),
+					'fake_license'          => sanitize_text_field( $d['fake_license']      ?? '' ),
+					'fake_generator'        => sanitize_text_field( $d['fake_generator']    ?? '' ),
+					'rewrite_paths'         => ! empty( $d['rewrite_paths'] ),
+					'mask_wp_version'       => ! empty( $d['mask_wp_version'] ),
+					'hide_rest_theme_route' => ! empty( $d['hide_rest_theme_route'] ),
+					'remove_x_powered_by'   => ! empty( $d['remove_x_powered_by'] ),
+					'custom_x_powered_by'   => sanitize_text_field( $d['custom_x_powered_by'] ?? '' ),
+					'strip_extra_leaks'     => ! empty( $d['strip_extra_leaks'] ),
+				];
 				break;
 		}
 

@@ -176,6 +176,40 @@ class TGO_Settings {
 				'priority'  => 20,
 				'minify'    => false,
 			],
+
+			// ── Disguise / Theme Identity ─────────────────────────────
+			'disguise' => [
+				'enabled'              => false,
+
+				// Fake theme identity shown to scanners
+				'fake_theme_name'      => 'Twenty Twenty-Four',
+				'fake_theme_slug'      => 'twentytwentyfour',
+				'fake_theme_uri'       => 'https://wordpress.org/themes/twentytwentyfour/',
+				'fake_version'         => '1.3',
+				'fake_author'          => 'the WordPress team',
+				'fake_author_uri'      => 'https://wordpress.org',
+				'fake_description'     => 'Twenty Twenty-Four is designed to be flexible, versatile and applicable to any website.',
+				'fake_license'         => 'GPL-2.0+',
+
+				// Generator tag (leave empty to remove it entirely)
+				'fake_generator'       => 'WordPress 6.4.3',
+
+				// Rewrite wp-content/themes paths in HTML source
+				'rewrite_paths'        => true,
+
+				// WordPress version string in asset ?ver= params
+				'mask_wp_version'      => true,
+
+				// REST API
+				'hide_rest_theme_route' => false,
+
+				// HTTP headers
+				'remove_x_powered_by'  => true,
+				'custom_x_powered_by'  => '',
+
+				// Remove oEmbed, RSD, wlw, XML-RPC, feed links from <head>
+				'strip_extra_leaks'    => false,
+			],
 		];
 	}
 
