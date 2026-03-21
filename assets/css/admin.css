@@ -1,0 +1,216 @@
+/* Theme Generator for Oxygen Builder – Admin Styles */
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.tgo-wrap {
+	max-width: 1100px;
+}
+
+.tgo-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 6px;
+	padding: 24px 28px;
+	margin: 20px 0;
+	box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.tgo-card h2 {
+	margin-top: 0;
+	font-size: 1.1rem;
+	color: #1e293b;
+	border-bottom: 1px solid #f1f5f9;
+	padding-bottom: 12px;
+	margin-bottom: 16px;
+}
+
+/* ── Form Table ──────────────────────────────────────────────────────────── */
+.tgo-form-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.tgo-form-table th {
+	width: 200px;
+	font-weight: 600;
+	color: #374151;
+	vertical-align: top;
+	padding: 10px 12px 10px 0;
+}
+
+.tgo-form-table td {
+	padding: 8px 0;
+	vertical-align: top;
+}
+
+.tgo-kv-table thead th {
+	font-size: .8rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	color: #6b7280;
+	padding-bottom: 6px;
+}
+
+.tgo-kv-table tbody tr:hover {
+	background: #f8fafc;
+}
+
+.tgo-kv-table td {
+	padding: 5px 8px 5px 0;
+}
+
+/* ── Color Rows ──────────────────────────────────────────────────────────── */
+#tgo-color-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.tgo-color-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	background: #fafafa;
+	flex-wrap: wrap;
+}
+
+.tgo-color-preview {
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
+	border: 1px solid #d1d5db;
+	flex-shrink: 0;
+}
+
+.tgo-color-field {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.tgo-color-field label {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #9ca3af;
+	font-weight: 600;
+}
+
+.tgo-color-field input[type="text"],
+.tgo-color-field input.regular-text {
+	min-width: 120px;
+}
+
+.tgo-var-display code {
+	display: block;
+	font-size: 0.8rem;
+	background: #f1f5f9;
+	padding: 3px 6px;
+	border-radius: 3px;
+	color: #6366f1;
+	margin-bottom: 4px;
+}
+
+.tgo-remove-row {
+	color: #ef4444 !important;
+	font-size: 1.1rem;
+	text-decoration: none;
+	line-height: 1;
+	margin-left: auto;
+	flex-shrink: 0;
+	cursor: pointer;
+	background: none;
+	border: none;
+	padding: 4px;
+}
+
+.tgo-remove-row:hover {
+	color: #b91c1c !important;
+}
+
+/* ── Actions ──────────────────────────────────────────────────────────────── */
+.tgo-actions {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 8px 0 20px;
+}
+
+.tgo-reset-btn {
+	color: #ef4444 !important;
+	border-color: #ef4444 !important;
+}
+
+.tgo-reset-btn:hover {
+	background: #ef4444 !important;
+	color: #fff !important;
+}
+
+/* ── CSS Preview ──────────────────────────────────────────────────────────── */
+.tgo-css-pre {
+	background: #0f172a;
+	color: #e2e8f0;
+	padding: 16px 20px;
+	border-radius: 6px;
+	overflow-x: auto;
+	font-size: 0.82rem;
+	line-height: 1.7;
+	max-height: 420px;
+	overflow-y: auto;
+	margin: 12px 0 8px;
+	tab-size: 2;
+}
+
+.tgo-json-area {
+	width: 100%;
+	font-family: 'Courier New', monospace;
+	font-size: 0.8rem;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 4px;
+	padding: 10px;
+	box-sizing: border-box;
+	resize: vertical;
+}
+
+/* ── Shadow preview ──────────────────────────────────────────────────────── */
+.tgo-shadow-preview {
+	width: 40px;
+	height: 40px;
+	border-radius: 4px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	display: inline-block;
+}
+
+/* ── Notices ──────────────────────────────────────────────────────────────── */
+.tgo-wrap .notice {
+	margin-top: 12px;
+}
+
+/* ── Color picker override ───────────────────────────────────────────────── */
+.tgo-color-row .wp-picker-container {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.tgo-color-row .wp-color-result.button {
+	height: 28px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media ( max-width: 782px ) {
+	.tgo-color-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.tgo-form-table th {
+		width: auto;
+		display: block;
+	}
+}
